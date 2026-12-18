@@ -11,8 +11,13 @@
   nav a { display: inline-block; margin: 0 8px 6px 0; padding: 8px 14px; border-radius: 999px; background: #3F7F75; color: #fff; text-decoration: none; }
   h1 { margin: 0 0 4px; font-size: 26px; color: #3F7F75; }
   h2 { margin: 28px 0 8px; font-size: 17px; }
+  h3 { margin: 18px 0 6px; font-size: 15px; }
   p, li { line-height: 1.7; font-size: 15px; }
   p.date { color: #666; margin-top: 0; }
+  .box { background: #fff; border: 1px solid #d3e3df; border-radius: 12px; padding: 4px 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+  th, td { border: 1px solid #d3e3df; padding: 8px; text-align: left; vertical-align: top; line-height: 1.6; }
+  th { background: #e6f1ee; }
   section + section { margin-top: 56px; padding-top: 32px; border-top: 1px solid #d3e3df; }
   a { color: #3F7F75; }
 </style>
@@ -21,121 +26,377 @@
 <main>
 <nav><a href="#ko">한국어</a><a href="#en">English</a><a href="#ja">日本語</a><a href="./">뱁꾸 BAEBKKU</a></nav>
 
+<!-- ===================== 한국어 ===================== -->
 <section lang="ko" id="ko"><h1>뱁꾸(BAEBKKU) 개인정보처리방침</h1>
-<p class="date">시행일: 2026년 12월 12일</p>
+<p class="date">시행일: 2026년 12월 18일 · <a href="privacy-2026-12-12.html#ko">이전 방침(2026년 12월 12일 시행)</a></p>
 <p>이 개인정보처리방침은 김삼봉(이하 &quot;개발자&quot;)이 제공하는 모바일 앱 「뱁꾸 - 스토리 꾸미기 스티커·특수문자」(BAEBKKU, 이하 &quot;앱&quot;)에 적용됩니다. 뱁꾸는 Instagram 및 Meta와 관련이 없는 독립 앱입니다.</p>
-<p>이 방침은 Google Play에서 받은 Android 앱과 App Store에서 받은 iOS 앱에 똑같이 적용됩니다.</p>
-<h2>1. 개발자가 직접 수집하는 정보</h2>
-<p>앱에는 회원가입이나 로그인이 없으며, 개발자는 이름·연락처·위치 같은 개인 식별 정보를 요구하지 않습니다.</p>
-<p>다만 사용자가 앱의 [설정 &gt; 기능 건의 및 버그 접수]로 의견을 보낼 때에 한해 다음 정보가 개발자에게 전송됩니다.</p>
-<ul><li>사용자가 직접 쓴 제목과 내용</li><li>앱 이름과 버전, 기기의 운영체제와 버전, 기기 언어 설정</li></ul>
-<p>이 정보는 Google Apps Script를 거쳐 개발자의 이메일로 전달되며, 문의에 답하고 앱의 오류를 고치는 데에만 사용합니다. 내용에 개인정보를 적지 않도록 주의해 주세요.</p>
+<p>이 방침은 Google Play에서 받은 Android 앱과 App Store에서 받은 iOS 앱에 똑같이 적용됩니다. 두 앱에서 다른 점은 해당 항목에 따로 적었습니다.</p>
+<div class="box"><p><b>이번에 바뀐 점</b> — 구글·Apple 로그인과 계정, 뱁새 키우기와 채팅, 이용 통계(Firebase Analytics), 앱 안에서 계정 삭제가 추가되어 처리하는 정보·외부 서비스·보유 기간·계정 삭제 방법을 새로 적었습니다.</p></div>
+
+<h2>1. 처리하는 개인정보와 목적</h2>
+<p>앱은 로그인하지 않고(손님) 쓸 수 있습니다. 로그인은 뱁새 키우기, 채팅 보내기, 초대 코드, 기능 건의처럼 계정이 필요한 기능에만 씁니다. 로그인하지 않으면 아래 (1)~(6)의 정보는 처리하지 않습니다.</p>
+
+<h3>(1) 로그인과 계정 (Google Firebase Authentication)</h3>
+<ul>
+<li>항목: 로그인한 구글 또는 Apple 계정의 이메일 주소, 구글·Apple이 주는 계정 식별자, Firebase가 만드는 사용자 번호(uid). 구글 로그인에서는 Google이 계정 이름과 프로필 사진 주소를 함께 보내지만 앱은 이를 쓰거나 보여 주지 않습니다. Apple 로그인에서 &quot;나의 이메일 가리기&quot;를 고르면 Apple이 만든 대리 이메일 주소만 받습니다.</li>
+<li>목적: 본인 확인, 기기를 바꿔도 기록을 이어 주기, 부정 이용 방지</li>
+<li>이메일 주소는 본인의 프로필 화면에만 보이며 다른 사용자에게 공개하지 않습니다.</li>
+</ul>
+
+<h3>(2) 뱁새 키우기</h3>
+<ul>
+<li>항목: 먹이·깃털·애정·경험치, 출석 날짜와 연속 일수, 산 아이템과 입힌 아이템, 받은 뱃지와 대표 뱃지, 광고 보상을 받은 횟수와 시각</li>
+<li>목적: 기능 제공, 보상을 두 번 받거나 숫자를 고치는 부정 이용 방지</li>
+</ul>
+
+<h3>(3) 프로필 이름</h3>
+<ul>
+<li>항목: 직접 정한 이름, 마지막으로 바꾼 시각, 이전 이름(최근 20개)</li>
+<li>공개 범위: 이름과 이전 이름은 로그인한 다른 사용자와 운영자에게 보일 수 있습니다. 이름을 바꿔 가며 다른 사람을 괴롭히지 못하게 하기 위해서입니다. 이름을 정하지 않으면 계정마다 정해지는 기본 이름(예: 반짝이는 뱁새 #4166)이 보이며, 구글·Apple 계정의 실명은 보이지 않습니다.</li>
+</ul>
+
+<h3>(4) 채팅</h3>
+<ul>
+<li>항목: 보낸 메시지(정해진 문구 또는 직접 쓴 글), 보낼 때의 이름·뱁새 모습(자란 단계와 입은 아이템)·대표 뱃지, 보낸 시각, 받은 신고 수, 마지막으로 보낸 시각(도배 방지용)</li>
+<li>공개 범위: 채팅은 로그인하지 않은 사람을 포함한 앱 사용자 모두가 볼 수 있습니다. 채팅에 개인정보를 쓰지 마세요.</li>
+<li>신고: 글을 신고하면 신고한 사람의 uid, 신고된 글의 내용과 이름, 글쓴이의 uid, 신고 시각이 운영자에게 기록됩니다.</li>
+<li>운영자의 채팅 제한: 규칙을 어긴 사람의 uid·이름·제한 단계·시각을 기록합니다.</li>
+<li>차단: 차단한 사람 목록은 기기 안에만 저장되고 서버로 보내지 않습니다.</li>
+<li>목적: 채팅 기능 제공, 부적절한 글과 이용자 관리(<a href="#ko-chat">채팅 이용 규칙</a>)</li>
+</ul>
+
+<h3>(5) 등급과 초대 코드</h3>
+<ul>
+<li>항목: 초대 코드로 받은 등급(크루·인플루언서), 사용한 코드, 등록할 때의 이름, 등록 시각, 혜택 기간</li>
+<li>목적: 등급 혜택 제공과 관리</li>
+</ul>
+
+<h3>(6) 기능 건의 및 버그 접수 (로그인한 사용자만)</h3>
+<ul>
+<li>항목: 사용자가 쓴 제목과 내용, 보낸 사람의 이름과 uid, 앱 버전, 기기의 운영체제와 버전, 기기 언어 설정</li>
+<li>이 정보는 Google Apps Script를 거쳐 개발자의 이메일로 전달되며, 문의에 답하고 오류를 고치는 데에만 씁니다. 내용에 개인정보를 적지 않도록 주의해 주세요.</li>
+</ul>
+
+<h3>(7) 이용 통계 (Google Firebase Analytics, 자동 수집)</h3>
+<ul>
+<li>항목: 복사한 스티커·특수문자(팩과 스티커 이름, 특수문자), 앱 인스턴스 ID, 기기 종류·운영체제·언어·국가 같은 기기 정보, 앱을 처음 연 때와 이용 시간 같은 사용 기록, IP 주소로 추정한 대략적인 지역</li>
+<li>목적: 인기 스티커 순위, 앱 개선</li>
+<li>로그인 여부와 관계없이 수집하며, 계정(uid)과 연결하지 않습니다.</li>
+</ul>
+
+<h3>(8) 광고 (Google AdMob)</h3>
+<p>앱은 무료로 운영하기 위해 Google AdMob 광고(배너, 보상형 광고)를 표시합니다. 광고를 보여 주고 성과를 측정하기 위해 Google은 다음 정보를 수집하고 처리할 수 있습니다.</p>
+<ul><li>광고 ID (Android 광고 ID, iOS에서는 사용자가 추적을 허락한 경우의 IDFA)</li><li>IP 주소와 이를 바탕으로 한 대략적인 위치</li><li>기기 종류, 운영체제, 언어 등 기기 정보</li><li>광고 노출 및 클릭 기록</li></ul>
+<p>iOS 앱은 현재 추적 허락(App Tracking Transparency)을 요청하지 않으므로 IDFA가 쓰이지 않고 맞춤형이 아닌 광고가 표시됩니다. Google이 광고 데이터를 처리하는 방식: <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></p>
+
 <h2>2. 기기 안에만 저장되는 정보</h2>
-<p>앱 설정(색상 테마, 글꼴, 언어), 즐겨찾기와 최근 복사 기록, 스티커 팩 순서, 새 소식을 봤는지 여부, 하루 이용 횟수(만들기·누끼) 같은 정보는 사용자의 기기 안에만 저장되며 개발자에게 전송되지 않습니다. 앱을 삭제하면 함께 삭제됩니다.</p>
+<p>앱 설정(색상 테마, 글꼴, 언어), 즐겨찾기와 최근 복사 기록, 스티커 팩 순서, 새 소식을 봤는지 여부, 하루 이용 횟수(만들기·누끼), 차단한 사람 목록, 채팅 이용 규칙 동의 여부 같은 정보는 사용자의 기기 안에만 저장되며 개발자에게 전송되지 않습니다. 앱을 삭제하면 함께 삭제됩니다.</p>
+
 <h2>3. 사진과 클립보드</h2>
-<p><b>사진(누끼):</b> 누끼 기능을 쓸 때 사용자가 기기의 사진 선택 화면에서 직접 고른 사진 한 장만 앱이 읽습니다. 앱은 사진 보관함 전체에 접근하는 권한을 요청하지 않습니다. 사진 속 대상을 오려 내는 작업은 Google ML Kit(Android에서는 Google Play 서비스)를 이용해 기기 안에서 처리되며, 사진은 개발자에게 전송되거나 저장되지 않습니다. Google ML Kit는 기능 개선을 위해 사진 내용이 아닌 사용 통계·진단 정보를 Google에 보낼 수 있습니다.</p>
+<p><b>사진:</b> 사진 꾸미기와 누끼 기능을 쓸 때 사용자가 기기의 사진 선택 화면에서 직접 고른 사진만 앱이 읽습니다. 앱은 사진 보관함 전체에 접근하지 않습니다. 고른 사진은 기기 안에서만 처리되며 개발자에게 전송되거나 저장되지 않습니다. 누끼(사진 속 대상 오려 내기)는 현재 Android 앱에서만 제공하며, Google Play 서비스의 Google ML Kit로 기기 안에서 처리합니다. Google ML Kit는 기능 개선을 위해 사진 내용이 아닌 사용 통계·진단 정보를 Google에 보낼 수 있습니다.</p>
 <p><b>클립보드:</b> 사용자가 스티커·특수문자를 누르면 앱이 그 내용을 기기의 클립보드에 복사합니다. 앱은 클립보드에 있는 내용을 읽지 않습니다.</p>
-<h2>4. 광고 (Google AdMob)</h2>
-<p>앱은 무료로 운영하기 위해 Google AdMob 광고를 표시할 수 있습니다. 광고를 보여 주고 성과를 측정하기 위해 Google은 다음과 같은 정보를 수집하고 처리할 수 있습니다.</p>
-<ul><li>광고 ID (Android 광고 ID, iOS IDFA)</li><li>IP 주소와 이를 바탕으로 한 대략적인 위치</li><li>기기 종류, 운영체제, 언어 등 기기 정보</li><li>광고 노출 및 클릭 기록</li></ul>
-<p>사용자는 기기 설정에서 광고 ID를 재설정하거나 삭제하고, 맞춤 광고를 끌 수 있습니다.</p>
-<ul><li>Android: 설정 &gt; 개인정보 보호 &gt; 광고</li><li>iOS: 설정 &gt; 개인정보 보호 및 보안 &gt; 추적</li></ul>
-<p>Google이 광고 데이터를 처리하는 방식은 다음에서 확인할 수 있습니다.<br><a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></p>
-<h2>5. 외부 서비스</h2>
-<p>앱은 다음 외부 서비스를 이용합니다. 연결할 때 기기의 IP 주소 등 기본적인 통신 정보가 각 서비스에 전달될 수 있으며, 각 서비스의 개인정보처리방침이 적용됩니다.</p>
-<ul><li>Google AdMob, Google Play 서비스(Android만), Google ML Kit, Google Apps Script(기능 건의 전송): <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li></ul>
-<h2>6. 정보의 보관과 삭제</h2>
-<p>기능 건의로 받은 정보는 문의 처리와 앱 개선에 필요한 기간 동안 개발자의 이메일에 보관하며, 필요가 없어지면 삭제합니다. 보낸 의견의 삭제를 원하시면 아래 이메일로 연락해 주세요. 합리적인 기간 안에 처리하겠습니다.</p>
+
+<h2>4. 보유 기간과 파기</h2>
+<table>
+<tr><th>정보</th><th>보유 기간</th></tr>
+<tr><td>계정 정보, 뱁새 키우기, 프로필 이름, 등급</td><td>계정을 삭제할 때까지. 계정을 삭제하면 즉시 삭제합니다.</td></tr>
+<tr><td>채팅 메시지</td><td>계정을 삭제할 때까지(함께 삭제). 규칙을 어긴 글은 운영자가 먼저 지울 수 있습니다.</td></tr>
+<tr><td>신고 기록</td><td>운영자가 신고를 처리할 때까지. 처리하면 삭제합니다. 글쓴이나 신고한 사람이 계정을 삭제해도 처리 전 신고 기록은 처리할 때까지 남습니다.</td></tr>
+<tr><td>채팅 제한 기록</td><td>운영자가 제한을 풀 때까지</td></tr>
+<tr><td>기능 건의</td><td>문의 처리와 앱 개선에 필요한 기간 동안 개발자의 이메일에 보관한 뒤 삭제합니다.</td></tr>
+<tr><td>이용 통계, 광고 정보</td><td>Google의 보존 기간 설정에 따라 자동으로 삭제됩니다.</td></tr>
+</table>
+<p>법령에 따라 보관해야 하는 경우에는 그 기간 동안 보관합니다. 전자 파일 형태의 정보는 복구할 수 없는 방법으로 삭제합니다.</p>
+
+<h2 id="ko-delete">5. 계정과 데이터 삭제</h2>
+<p><b>앱에서 직접 삭제:</b> 앱의 [뱁새 키우기 &gt; 위쪽 프로필 &gt; 계정 삭제]를 누르고, 확인을 위해 같은 계정으로 한 번 더 로그인하면 계정과 1항 (1)~(5)의 정보(보낸 채팅 포함)가 바로 삭제됩니다. Apple로 로그인한 계정은 Apple 로그인 연결도 함께 끊습니다. 삭제한 계정은 되돌릴 수 없습니다.</p>
+<p><b>앱을 쓸 수 없을 때:</b> 로그인한 계정의 이메일 주소로 <a href="mailto:baebsaeisbaebbaeb@gmail.com">baebsaeisbaebbaeb@gmail.com</a>에 &quot;계정 삭제 요청&quot;을 보내 주세요. 본인 확인 후 30일 안에 삭제하고 알려 드립니다.</p>
+<p>로그인하지 않고 쓴 정보(이용 통계, 광고 정보)는 계정과 연결되지 않으므로, 기기 설정에서 광고 ID를 재설정하거나 삭제해 끊을 수 있습니다.</p>
+
+<h2>6. 개인정보를 처리하는 외부 서비스 (처리 위탁과 국외 이전)</h2>
+<p>앱은 아래 서비스에 개인정보 처리를 맡깁니다. 이 서비스들은 해외(주로 미국)에 서버를 두고 있어, 앱을 쓸 때 정보가 인터넷을 통해 수시로 국외로 전송될 수 있습니다. 채팅·뱁새 키우기 등 계정 데이터(Cloud Firestore)는 대한민국 서울 지역(asia-northeast3)에 저장합니다.</p>
+<table>
+<tr><th>받는 곳 (국가)</th><th>서비스와 맡기는 일</th><th>전송하는 정보</th></tr>
+<tr><td>Google LLC (미국)<br><a href="https://policies.google.com/privacy">개인정보처리방침</a></td><td>Firebase Authentication(로그인), Cloud Firestore(계정 데이터 저장), Firebase Analytics(이용 통계), Google AdMob(광고), Google 로그인, Google Apps Script와 Gmail(기능 건의 전달), Google ML Kit와 Google Play 서비스(Android)</td><td>1항의 정보 중 각 서비스에 필요한 것</td></tr>
+<tr><td>Apple Inc. (미국)<br><a href="https://www.apple.com/legal/privacy/">개인정보처리방침</a></td><td>Apple로 로그인(iOS), App Store 새 버전 확인(iOS)</td><td>Apple 계정 식별자와 이메일(로그인할 때), 앱 번들 ID와 국가(새 버전 확인)</td></tr>
+</table>
+<p>보유 기간은 4항과 같습니다. 국외 전송을 원하지 않으면 로그인하지 않고 손님으로 쓸 수 있습니다. 다만 이용 통계와 광고는 앱 운영에 필요해 끌 수 없으며, 광고 ID는 기기 설정에서 재설정·삭제할 수 있습니다.</p>
+
 <h2>7. 정보의 제공</h2>
-<p>개발자는 사용자의 정보를 판매하지 않으며, 위에 적은 경우 외에는 제3자에게 제공하지 않습니다. 다만 법령에 따라 요구되는 경우에는 예외로 합니다.</p>
-<h2>8. 사용자의 권리</h2>
-<p>사용자는 개발자가 가진 자신의 정보에 대해 열람, 정정, 삭제, 처리 제한을 요청할 수 있습니다. 유럽경제지역(EEA)과 영국의 사용자는 GDPR에 따른 권리를, 미국 캘리포니아 등 일부 주의 사용자는 해당 주 법에 따른 권리를 가집니다. 요청은 아래 이메일로 보내 주세요.</p>
-<h2>9. 어린이</h2>
-<p>앱은 13세 미만 어린이를 대상으로 하지 않으며, 13세 미만 어린이의 개인정보를 고의로 수집하지 않습니다. 13세 미만 어린이가 개인정보를 보낸 사실을 알게 되면 즉시 삭제합니다. 보호자께서 이런 사실을 아시면 아래 이메일로 알려 주세요.</p>
-<h2>10. 보안</h2>
-<p>개발자는 받은 정보를 안전하게 지키기 위해 합리적인 보호 조치를 취합니다. 다만 인터넷을 통한 전송이 완벽하게 안전하다고 보장할 수는 없습니다.</p>
-<h2>11. 방침의 변경</h2>
-<p>로그인, 구독 결제 같은 기능이 추가되는 등 이 방침이 바뀌면 이 페이지에 새 내용과 시행일을 올립니다. 중요한 변경은 앱의 패치노트로도 알립니다.</p>
-<h2>12. 문의</h2>
-<p>개인정보에 관한 문의: <a href="mailto:baebsaeisbaebbaeb@gmail.com">baebsaeisbaebbaeb@gmail.com</a><br>개발자: 김삼봉<br>웹사이트: <a href="https://bongbong302.github.io/baebkku/">https://bongbong302.github.io/baebkku/</a></p>
+<p>개발자는 사용자의 정보를 판매하지 않으며, 이 방침에 적은 경우 외에는 제3자에게 제공하지 않습니다. 다만 법령에 따라 요구되는 경우에는 예외로 합니다. 프로필 이름과 채팅은 기능의 성격상 다른 사용자에게 보입니다(1항 (3)·(4)).</p>
+
+<h2>8. 자동으로 수집하는 장치와 거부 방법</h2>
+<p>앱은 웹 쿠키를 쓰지 않지만, 이용 통계와 광고를 위해 앱 인스턴스 ID와 광고 ID를 씁니다. 기기 설정에서 광고 ID를 재설정·삭제하거나 맞춤 광고를 끌 수 있습니다.</p>
+<ul><li>Android: 설정 &gt; 개인정보 보호 &gt; 광고</li><li>iOS: 설정 &gt; 개인정보 보호 및 보안 &gt; 추적</li></ul>
+
+<h2>9. 사용자의 권리</h2>
+<p>사용자는 개발자가 가진 자신의 정보에 대해 열람, 정정, 삭제, 처리 정지를 요청할 수 있습니다. 프로필 이름은 앱에서 직접 바꿀 수 있고, 계정과 데이터는 5항에 따라 직접 삭제할 수 있습니다. 그 밖의 요청은 아래 이메일로 보내 주시면 지체 없이 처리하겠습니다. 유럽경제지역(EEA)과 영국의 사용자는 GDPR에 따른 권리를, 미국 캘리포니아 등 일부 주의 사용자는 해당 주 법에 따른 권리를 가집니다.</p>
+
+<h2>10. 아동</h2>
+<p>만 14세 미만 아동은 로그인(계정 만들기)을 하지 말고 손님으로만 이용해 주세요. 앱은 만 14세 미만 아동의 개인정보를 고의로 수집하지 않으며, 만 14세 미만 아동의 계정임을 알게 되면 그 계정과 정보를 삭제합니다. 보호자께서 이런 사실을 아시면 아래 이메일로 알려 주세요. (대한민국 밖의 사용자는 그 나라 법이 정한 나이, 예를 들어 미국은 만 13세를 기준으로 합니다.)</p>
+
+<h2 id="ko-chat">11. 채팅 이용 규칙</h2>
+<p>채팅을 처음 보낼 때 아래 규칙에 동의해야 합니다. 욕설·혐오·성적인 말, 따돌림이나 괴롭힘, 연락처·링크·다른 앱으로 부르는 말은 보낼 수 없습니다. 부적절한 글과 이용자는 절대 허용하지 않으며, 운영자가 글을 지우고 보낸 사람의 채팅을 제한하거나 막습니다. 불쾌한 글은 말풍선의 ⋯ 메뉴에서 신고하거나 차단할 수 있고, 신고는 운영자가 24시간 안에 확인합니다.</p>
+
+<h2>12. 안전성 확보 조치</h2>
+<p>개발자는 정보를 지키기 위해 다음 조치를 합니다: 모든 통신의 암호화(HTTPS), 서버 보안 규칙으로 본인의 데이터만 읽고 쓰게 제한, 운영자 권한을 필요한 사람에게만 부여, 필요한 정보만 수집. 다만 인터넷을 통한 전송이 완벽하게 안전하다고 보장할 수는 없습니다.</p>
+
+<h2>13. 개인정보 보호책임자와 문의</h2>
+<p>개인정보 보호책임자: 김삼봉<br>이메일: <a href="mailto:baebsaeisbaebbaeb@gmail.com">baebsaeisbaebbaeb@gmail.com</a><br>앱에서: [설정 &gt; 기능 건의 및 버그 접수]<br>웹사이트: <a href="https://bongbong302.github.io/baebkku/">https://bongbong302.github.io/baebkku/</a></p>
+<p>개인정보 침해에 대한 신고나 상담은 아래 기관에 할 수 있습니다.</p>
+<ul>
+<li>개인정보침해신고센터: <a href="https://privacy.kisa.or.kr">privacy.kisa.or.kr</a> / 국번 없이 118</li>
+<li>개인정보분쟁조정위원회: <a href="https://www.kopico.go.kr">www.kopico.go.kr</a> / 1833-6972</li>
+<li>대검찰청: <a href="https://www.spo.go.kr">www.spo.go.kr</a> / 국번 없이 1301</li>
+<li>경찰청: <a href="https://ecrm.police.go.kr">ecrm.police.go.kr</a> / 국번 없이 182</li>
+</ul>
+
+<h2>14. 방침의 변경</h2>
+<p>이 방침을 바꾸면 시행 7일 전(사용자에게 불리하거나 중요한 변경은 30일 전)부터 이 페이지와 앱의 패치노트로 알립니다. 이전 방침은 이 페이지 위쪽의 링크에서 볼 수 있습니다.</p>
 </section>
 
+<!-- ===================== English ===================== -->
 <section lang="en" id="en"><h1>BAEBKKU Privacy Policy</h1>
-<p class="date">Effective date: December 12, 2026</p>
+<p class="date">Effective date: December 18, 2026 · <a href="privacy-2026-12-12.html#en">Previous version (effective December 12, 2026)</a></p>
 <p>This Privacy Policy applies to the mobile app &quot;BAEBKKU - Story Stickers&quot; (the &quot;App&quot;), provided by Kim Sambong (the &quot;Developer&quot;). BAEBKKU is an independent app and is not affiliated with Instagram or Meta.</p>
-<p>This policy applies equally to the Android app from Google Play and the iOS app from the App Store.</p>
-<h2>1. Information the Developer collects</h2>
-<p>The App has no sign-up or login, and the Developer does not ask for personally identifiable information such as your name, contact details or location.</p>
-<p>Only when you send feedback through [Settings &gt; Feature requests &amp; bug reports], the following is sent to the Developer:</p>
-<ul><li>The subject and message you write</li><li>App name and version, your device&#x27;s operating system and version, and device language</li></ul>
-<p>This information is delivered to the Developer&#x27;s email through Google Apps Script and is used only to reply to you and fix problems in the App. Please do not include personal information in your message.</p>
+<p>This policy applies equally to the Android app from Google Play and the iOS app from the App Store. Differences between the two are noted where they apply.</p>
+<div class="box"><p><b>What changed</b> — We added Google and Apple sign-in with accounts, Raise Baebsae and chat, usage analytics (Firebase Analytics), and in-app account deletion, so this policy now describes the information, services, retention periods and how to delete your account.</p></div>
+
+<h2>1. Information we process and why</h2>
+<p>You can use the App without logging in (as a guest). Login is used only for features that need an account, such as Raise Baebsae, sending chats, invite codes and feedback. If you don't log in, the information in (1)–(6) below is not processed.</p>
+
+<h3>(1) Login and account (Google Firebase Authentication)</h3>
+<ul>
+<li>Data: the email address of the Google or Apple account you log in with, the account identifier provided by Google or Apple, and a user number (uid) created by Firebase. With Google sign-in, Google also sends your account name and profile photo URL, but the App does not use or show them. If you choose &quot;Hide My Email&quot; with Apple, we only receive a relay address created by Apple.</li>
+<li>Purpose: verifying it's you, keeping your progress across devices, preventing abuse</li>
+<li>Your email address is shown only on your own profile screen and is never shown to other users.</li>
+</ul>
+
+<h3>(2) Raise Baebsae</h3>
+<ul>
+<li>Data: food, feathers, love and experience points, check-in dates and streak, items bought and worn, badges earned and your featured badge, number and time of ad rewards received</li>
+<li>Purpose: providing the feature and preventing abuse such as claiming rewards twice or editing numbers</li>
+</ul>
+
+<h3>(3) Profile name</h3>
+<ul>
+<li>Data: the name you choose, when you last changed it, and previous names (last 20)</li>
+<li>Visibility: your name and previous names may be visible to other logged-in users and moderators, so that no one can harass others by repeatedly changing names. If you don't choose a name, a default name assigned to your account (e.g. Sparkly Baebsae #4166) is shown. The real name on your Google or Apple account is never shown.</li>
+</ul>
+
+<h3>(4) Chat</h3>
+<ul>
+<li>Data: messages you send (preset phrases or your own text), your name, Baebsae look (growth stage and items worn) and featured badge at the time of sending, time sent, number of reports received, and the time you last sent a message (to prevent spam)</li>
+<li>Visibility: chat can be seen by everyone using the App, including people who are not logged in. Please do not include personal information in chat.</li>
+<li>Reports: when you report a message, your uid, the reported message's content and name, the sender's uid and the time are recorded for moderators.</li>
+<li>Moderator restrictions: for users who break the rules, we record their uid, name, restriction level and time.</li>
+<li>Blocking: your block list is stored only on your device and is not sent to our servers.</li>
+<li>Purpose: providing chat and handling objectionable content and users (see <a href="#en-chat">Chat rules</a>)</li>
+</ul>
+
+<h3>(5) Tiers and invite codes</h3>
+<ul>
+<li>Data: the tier received with an invite code (Crew or Influencer), the code used, your name at the time, when you entered it, and the benefit period</li>
+<li>Purpose: providing and managing tier benefits</li>
+</ul>
+
+<h3>(6) Feature requests &amp; bug reports (logged-in users only)</h3>
+<ul>
+<li>Data: the subject and message you write, your name and uid, App version, device operating system and version, and device language</li>
+<li>This is delivered to the Developer's email through Google Apps Script and used only to reply and fix problems. Please do not include personal information in your message.</li>
+</ul>
+
+<h3>(7) Usage analytics (Google Firebase Analytics, collected automatically)</h3>
+<ul>
+<li>Data: stickers and kaomoji you copy (pack and sticker names, kaomoji), app instance ID, device information such as device type, operating system, language and country, usage such as first open and time spent, and approximate region derived from your IP address</li>
+<li>Purpose: popular sticker rankings and improving the App</li>
+<li>Collected whether or not you are logged in, and never linked to your account (uid).</li>
+</ul>
+
+<h3>(8) Advertising (Google AdMob)</h3>
+<p>The App shows Google AdMob ads (banner and rewarded ads) to stay free. To show ads and measure their performance, Google may collect and process:</p>
+<ul><li>Advertising ID (Android Advertising ID; on iOS, the IDFA only if you allow tracking)</li><li>IP address and approximate location derived from it</li><li>Device information such as device type, operating system and language</li><li>Ad impressions and clicks</li></ul>
+<p>The iOS app currently does not ask for tracking permission (App Tracking Transparency), so the IDFA is not used and only non-personalized ads are shown. How Google uses data from apps that use its services: <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></p>
+
 <h2>2. Information stored only on your device</h2>
-<p>App settings (color theme, font, language), favorites and recent copy history, sticker pack order, whether you have seen new items, and daily usage counts (Make and Cutout) are stored only on your device and are not sent to the Developer. They are deleted when you uninstall the App.</p>
+<p>App settings (color theme, font, language), favorites and recent copy history, sticker pack order, whether you have seen new items, daily usage counts (Make and Cutout), your block list and whether you agreed to the chat rules are stored only on your device and are not sent to the Developer. They are deleted when you uninstall the App.</p>
+
 <h2>3. Photos and clipboard</h2>
-<p><b>Photos (Cutout):</b> When you use Cutout, the App reads only the single photo you choose in your device&#x27;s photo picker. The App does not ask for permission to access your whole photo library. Cutting out the subject is done on your device using Google ML Kit (through Google Play services on Android); your photo is not sent to or stored by the Developer. Google ML Kit may send usage and diagnostic information (not the content of your photo) to Google to improve the service.</p>
-<p><b>Clipboard:</b> When you tap a sticker or kaomoji, the App copies it to your device&#x27;s clipboard. The App does not read what is on your clipboard.</p>
-<h2>4. Advertising (Google AdMob)</h2>
-<p>The App may show Google AdMob ads to stay free. To show ads and measure their performance, Google may collect and process:</p>
-<ul><li>Advertising ID (Android Advertising ID, iOS IDFA)</li><li>IP address and approximate location derived from it</li><li>Device information such as device type, operating system and language</li><li>Ad impressions and clicks</li></ul>
-<p>You can reset or delete your advertising ID and turn off personalized ads in your device settings:</p>
-<ul><li>Android: Settings &gt; Privacy &gt; Ads</li><li>iOS: Settings &gt; Privacy &amp; Security &gt; Tracking</li></ul>
-<p>How Google uses data from apps that use its services:<br><a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></p>
-<h2>5. Third-party services</h2>
-<p>The App uses the following services. Basic connection data such as your IP address may be shared with them, and their own privacy policies apply.</p>
-<ul><li>Google AdMob, Google Play services (Android only), Google ML Kit, Google Apps Script (sending feedback): <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li></ul>
-<h2>6. Retention and deletion</h2>
-<p>Feedback is kept in the Developer&#x27;s email only as long as needed to handle your request and improve the App, and is then deleted. To request deletion of feedback you sent, contact us at the email below and we will respond within a reasonable time.</p>
+<p><b>Photos:</b> When you use photo decorating or Cutout, the App reads only the photos you choose in your device's photo picker. The App does not access your whole photo library. Chosen photos are processed only on your device and are never sent to or stored by the Developer. Cutout (cutting out the subject of a photo) is currently available only in the Android app and is processed on your device with Google ML Kit through Google Play services. Google ML Kit may send usage and diagnostic information (not the content of your photo) to Google to improve the service.</p>
+<p><b>Clipboard:</b> When you tap a sticker or kaomoji, the App copies it to your device's clipboard. The App does not read what is on your clipboard.</p>
+
+<h2>4. Retention and deletion</h2>
+<table>
+<tr><th>Information</th><th>How long we keep it</th></tr>
+<tr><td>Account, Raise Baebsae, profile name, tier</td><td>Until you delete your account. Deleted immediately when you delete it.</td></tr>
+<tr><td>Chat messages</td><td>Until you delete your account (deleted with it). Moderators may remove messages that break the rules earlier.</td></tr>
+<tr><td>Reports</td><td>Until a moderator handles the report, then deleted. Reports not yet handled remain until handled, even if the sender or reporter deletes their account.</td></tr>
+<tr><td>Chat restrictions</td><td>Until a moderator lifts the restriction</td></tr>
+<tr><td>Feedback</td><td>Kept in the Developer's email as long as needed to handle your request and improve the App, then deleted.</td></tr>
+<tr><td>Analytics and advertising data</td><td>Deleted automatically according to Google's retention settings.</td></tr>
+</table>
+<p>If the law requires us to keep information longer, we keep it for that period. Electronic information is deleted in a way that cannot be recovered.</p>
+
+<h2 id="en-delete">5. Deleting your account and data</h2>
+<p><b>In the App:</b> Go to [Raise Baebsae &gt; your profile at the top &gt; Delete account] and log in once more with the same account to confirm. Your account and the information in section 1 (1)–(5), including the chats you sent, are deleted right away. For accounts that use Sign in with Apple, the connection to Apple is also revoked. Deleted accounts cannot be restored.</p>
+<p><b>If you can't use the App:</b> Email <a href="mailto:baebsaeisbaebbaeb@gmail.com">baebsaeisbaebbaeb@gmail.com</a> with &quot;Account deletion request&quot; from the email address of the account you logged in with. After verifying it's you, we will delete it within 30 days and let you know.</p>
+<p>Information collected without logging in (analytics and advertising) is not linked to an account. You can disconnect it by resetting or deleting your advertising ID in your device settings.</p>
+
+<h2>6. Service providers and international transfers</h2>
+<p>We use the services below to process information. They have servers outside your country (mainly in the United States), so information may be transferred abroad over the internet whenever you use the App. Account data such as chat and Raise Baebsae (Cloud Firestore) is stored in the Seoul, South Korea region (asia-northeast3).</p>
+<table>
+<tr><th>Recipient (country)</th><th>Service and purpose</th><th>Information sent</th></tr>
+<tr><td>Google LLC (USA)<br><a href="https://policies.google.com/privacy">Privacy Policy</a></td><td>Firebase Authentication (login), Cloud Firestore (account data), Firebase Analytics (analytics), Google AdMob (ads), Google Sign-In, Google Apps Script and Gmail (feedback), Google ML Kit and Google Play services (Android)</td><td>The information in section 1 needed by each service</td></tr>
+<tr><td>Apple Inc. (USA)<br><a href="https://www.apple.com/legal/privacy/">Privacy Policy</a></td><td>Sign in with Apple (iOS), App Store update check (iOS)</td><td>Apple account identifier and email (when logging in), app bundle ID and country (update check)</td></tr>
+</table>
+<p>Retention periods are as in section 4. If you don't want account data transferred, you can use the App as a guest without logging in. Analytics and ads are needed to run the App and cannot be turned off, but you can reset or delete your advertising ID in your device settings.</p>
+
 <h2>7. Sharing</h2>
-<p>The Developer does not sell your information and does not share it with third parties except as described above or when required by law.</p>
-<h2>8. Your rights</h2>
-<p>You may request access to, correction, deletion or restriction of the information the Developer holds about you. Users in the EEA and the UK have rights under the GDPR, and users in California and certain other US states have rights under their state laws. Please send requests to the email below.</p>
-<h2>9. Children</h2>
-<p>The App is not directed to children under 13, and the Developer does not knowingly collect personal information from children under 13. If we learn that a child under 13 has sent personal information, we will delete it immediately. If you are a parent or guardian and become aware of this, please contact us.</p>
-<h2>10. Security</h2>
-<p>The Developer takes reasonable measures to protect the information received. However, no method of transmission over the internet is completely secure.</p>
-<h2>11. Changes</h2>
-<p>If this policy changes, for example when login or subscriptions are added, the new version and its effective date will be posted on this page. Important changes will also be announced in the App&#x27;s patch notes.</p>
-<h2>12. Contact</h2>
-<p>Privacy questions: <a href="mailto:baebsaeisbaebbaeb@gmail.com">baebsaeisbaebbaeb@gmail.com</a><br>Developer: Kim Sambong<br>Website: <a href="https://bongbong302.github.io/baebkku/">https://bongbong302.github.io/baebkku/</a></p>
+<p>The Developer does not sell your information and does not share it with third parties except as described in this policy or when required by law. By their nature, your profile name and chats are visible to other users (section 1 (3) and (4)).</p>
+
+<h2>8. Identifiers and how to opt out</h2>
+<p>The App does not use web cookies, but uses an app instance ID and advertising ID for analytics and ads. You can reset or delete your advertising ID or turn off personalized ads in your device settings:</p>
+<ul><li>Android: Settings &gt; Privacy &gt; Ads</li><li>iOS: Settings &gt; Privacy &amp; Security &gt; Tracking</li></ul>
+
+<h2>9. Your rights</h2>
+<p>You may request access to, correction, deletion or restriction of the information the Developer holds about you. You can change your profile name in the App and delete your account and data yourself as described in section 5. For other requests, email us and we will respond without delay. Users in the EEA and the UK have rights under the GDPR, and users in California and certain other US states have rights under their state laws.</p>
+
+<h2>10. Children</h2>
+<p>The App is not directed to children under 13 (under 14 in South Korea, or the age set by the law of your country). Children under that age should not log in or create an account and should use the App only as a guest. We do not knowingly collect personal information from them, and if we learn that an account belongs to such a child, we will delete the account and its information. If you are a parent or guardian and become aware of this, please contact us.</p>
+
+<h2 id="en-chat">11. Chat rules</h2>
+<p>You must agree to these rules before sending your first chat. No swearing, hate, sexual content, bullying or harassment, and no contact info, links, or invitations to other apps. We have zero tolerance for objectionable content and abusive users: moderators remove such messages and limit or ban the sender. You can report or block upsetting messages from the ⋯ menu on the message, and moderators review reports within 24 hours.</p>
+
+<h2>12. Security</h2>
+<p>We protect information by encrypting all communication (HTTPS), using server security rules so that you can only read and write your own data, giving moderator access only to those who need it, and collecting only what we need. However, no method of transmission over the internet is completely secure.</p>
+
+<h2>13. Contact</h2>
+<p>Privacy contact: Kim Sambong<br>Email: <a href="mailto:baebsaeisbaebbaeb@gmail.com">baebsaeisbaebbaeb@gmail.com</a><br>In the App: [Settings &gt; Feature requests &amp; bug reports]<br>Website: <a href="https://bongbong302.github.io/baebkku/">https://bongbong302.github.io/baebkku/</a></p>
+
+<h2>14. Changes</h2>
+<p>If this policy changes, we will announce it on this page and in the App's patch notes at least 7 days before it takes effect (30 days for important changes or changes that affect you adversely). The previous version is linked at the top of this page.</p>
 </section>
 
+<!-- ===================== 日本語 ===================== -->
 <section lang="ja" id="ja"><h1>BAEBKKU プライバシーポリシー</h1>
-<p class="date">施行日：2026年12月12日</p>
+<p class="date">施行日：2026年12月18日 · <a href="privacy-2026-12-12.html#ja">以前のポリシー（2026年12月12日施行）</a></p>
 <p>このプライバシーポリシーは、Kim Sambong（以下「開発者」）が提供するモバイルアプリ「BAEBKKU - ストーリー用ステッカー・顔文字」（以下「本アプリ」）に適用されます。BAEBKKUはInstagramおよびMetaとは関係のない独立したアプリです。</p>
-<p>このポリシーは、Google Playで入手したAndroidアプリとApp Storeで入手したiOSアプリに同じように適用されます。</p>
-<h2>1. 開発者が直接収集する情報</h2>
-<p>本アプリには会員登録やログインはなく、開発者は氏名・連絡先・位置情報などの個人を特定する情報を求めません。</p>
-<p>ただし、アプリの［設定 &gt; 機能要望・不具合の報告］からご意見を送信した場合に限り、次の情報が開発者に送信されます。</p>
-<ul><li>ご自身で入力した件名と内容</li><li>アプリ名とバージョン、端末のOSとバージョン、端末の言語設定</li></ul>
-<p>これらの情報はGoogle Apps Scriptを通じて開発者のメールに届き、お問い合わせへの回答とアプリの不具合修正にのみ使用します。内容に個人情報を書かないようご注意ください。</p>
+<p>このポリシーは、Google Playで入手したAndroidアプリとApp Storeで入手したiOSアプリに同じように適用されます。両者で異なる点は該当する項目に記載しています。</p>
+<div class="box"><p><b>今回の変更点</b> — Google・Appleでのログインとアカウント、ベプセを育てる機能とチャット、利用統計（Firebase Analytics）、アプリ内でのアカウント削除を追加したため、取り扱う情報・外部サービス・保存期間・アカウントの削除方法を新たに記載しました。</p></div>
+
+<h2>1. 取り扱う個人情報と目的</h2>
+<p>本アプリはログインせずに（ゲストとして）利用できます。ログインは、ベプセを育てる、チャットの送信、招待コード、機能要望など、アカウントが必要な機能にのみ使います。ログインしない場合、下記(1)〜(6)の情報は取り扱いません。</p>
+
+<h3>(1) ログインとアカウント（Google Firebase Authentication）</h3>
+<ul>
+<li>項目：ログインしたGoogleまたはAppleアカウントのメールアドレス、GoogleまたはAppleが提供するアカウント識別子、Firebaseが作成するユーザー番号（uid）。Googleログインでは、Googleがアカウント名とプロフィール写真のURLもあわせて送りますが、本アプリはこれらを使用・表示しません。Appleでサインインで「メールを非公開」を選んだ場合は、Appleが作成した中継用メールアドレスのみを受け取ります。</li>
+<li>目的：本人確認、端末を変えても記録を引き継ぐこと、不正利用の防止</li>
+<li>メールアドレスはご本人のプロフィール画面にのみ表示され、他の利用者には公開しません。</li>
+</ul>
+
+<h3>(2) ベプセを育てる</h3>
+<ul>
+<li>項目：エサ・羽根・愛情・経験値、出席日と連続日数、購入したアイテムと着せたアイテム、獲得したバッジと代表バッジ、広告報酬を受け取った回数と時刻</li>
+<li>目的：機能の提供、報酬の二重取得や数値の改ざんなど不正利用の防止</li>
+</ul>
+
+<h3>(3) プロフィール名</h3>
+<ul>
+<li>項目：ご自身で決めた名前、最後に変更した時刻、以前の名前（直近20件）</li>
+<li>公開範囲：名前と以前の名前は、ログインしている他の利用者と運営者に表示される場合があります。名前を変えながら他人に嫌がらせをすることを防ぐためです。名前を決めない場合はアカウントごとに決まるデフォルト名（例：キラキラベプセ #4166）が表示され、GoogleやAppleアカウントの実名は表示されません。</li>
+</ul>
+
+<h3>(4) チャット</h3>
+<ul>
+<li>項目：送信したメッセージ（決まったフレーズまたは自分で書いた文）、送信時の名前・ベプセの姿（成長段階と着ているアイテム）・代表バッジ、送信時刻、受けた通報数、最後に送信した時刻（連投防止用）</li>
+<li>公開範囲：チャットはログインしていない人を含む本アプリの利用者全員が見ることができます。チャットに個人情報を書かないでください。</li>
+<li>通報：投稿を通報すると、通報した人のuid、通報された投稿の内容と名前、投稿者のuid、通報時刻が運営者向けに記録されます。</li>
+<li>運営者によるチャット制限：ルールに違反した人のuid・名前・制限段階・時刻を記録します。</li>
+<li>ブロック：ブロックした人の一覧は端末内にのみ保存され、サーバーには送信しません。</li>
+<li>目的：チャット機能の提供、不適切な投稿と利用者への対応（<a href="#ja-chat">チャット利用ルール</a>）</li>
+</ul>
+
+<h3>(5) 等級と招待コード</h3>
+<ul>
+<li>項目：招待コードで受け取った等級（クルー・インフルエンサー）、使用したコード、登録時の名前、登録時刻、特典期間</li>
+<li>目的：等級特典の提供と管理</li>
+</ul>
+
+<h3>(6) 機能要望・不具合の報告（ログインした利用者のみ）</h3>
+<ul>
+<li>項目：ご自身で入力した件名と内容、送信者の名前とuid、アプリのバージョン、端末のOSとバージョン、端末の言語設定</li>
+<li>これらはGoogle Apps Scriptを通じて開発者のメールに届き、お問い合わせへの回答と不具合の修正にのみ使用します。内容に個人情報を書かないようご注意ください。</li>
+</ul>
+
+<h3>(7) 利用統計（Google Firebase Analytics、自動収集）</h3>
+<ul>
+<li>項目：コピーしたステッカー・顔文字（パックとステッカーの名前、顔文字）、アプリインスタンスID、端末の種類・OS・言語・国などの端末情報、初回起動や利用時間などの利用記録、IPアドレスから推定したおおよその地域</li>
+<li>目的：人気ステッカーのランキング、アプリの改善</li>
+<li>ログインの有無にかかわらず収集し、アカウント（uid）とは結び付けません。</li>
+</ul>
+
+<h3>(8) 広告（Google AdMob）</h3>
+<p>本アプリは無料で運営するためにGoogle AdMobの広告（バナー広告、リワード広告）を表示します。広告の表示と効果測定のため、Googleは次の情報を収集・処理することがあります。</p>
+<ul><li>広告ID（Androidの広告ID、iOSではトラッキングを許可した場合のIDFA）</li><li>IPアドレスとそれに基づくおおよその位置</li><li>端末の種類、OS、言語などの端末情報</li><li>広告の表示とクリックの記録</li></ul>
+<p>iOSアプリは現在トラッキングの許可（App Tracking Transparency）を求めていないため、IDFAは使われず、パーソナライズされていない広告が表示されます。Googleによる広告データの取り扱い：<a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></p>
+
 <h2>2. 端末内にのみ保存される情報</h2>
-<p>アプリの設定（カラーテーマ、フォント、言語）、お気に入りと最近のコピー履歴、ステッカーパックの順番、新着を確認したかどうか、1日の利用回数（作る・切り抜き）などは端末内にのみ保存され、開発者には送信されません。アプリを削除すると一緒に削除されます。</p>
+<p>アプリの設定（カラーテーマ、フォント、言語）、お気に入りと最近のコピー履歴、ステッカーパックの順番、新着を確認したかどうか、1日の利用回数（作る・切り抜き）、ブロックした人の一覧、チャット利用ルールへの同意の有無などは端末内にのみ保存され、開発者には送信されません。アプリを削除すると一緒に削除されます。</p>
+
 <h2>3. 写真とクリップボード</h2>
-<p><b>写真（切り抜き）：</b>切り抜き機能を使うとき、本アプリは端末の写真選択画面でご自身が選んだ写真1枚だけを読み込みます。写真ライブラリ全体へのアクセス権限は求めません。被写体の切り抜きはGoogle ML Kit（AndroidではGoogle Playサービス）を使って端末内で処理され、写真が開発者に送信・保存されることはありません。Google ML Kitは、サービス改善のために写真の内容ではない利用統計・診断情報をGoogleに送信する場合があります。</p>
+<p><b>写真：</b>写真のデコや切り抜き機能を使うとき、本アプリは端末の写真選択画面でご自身が選んだ写真だけを読み込みます。写真ライブラリ全体にはアクセスしません。選んだ写真は端末内でのみ処理され、開発者に送信・保存されることはありません。切り抜き（写真の被写体を切り出す機能）は現在Androidアプリでのみ提供しており、Google PlayサービスのGoogle ML Kitを使って端末内で処理します。Google ML Kitは、サービス改善のために写真の内容ではない利用統計・診断情報をGoogleに送信する場合があります。</p>
 <p><b>クリップボード：</b>ステッカーや顔文字をタップすると、本アプリはその内容を端末のクリップボードにコピーします。本アプリがクリップボードの内容を読み取ることはありません。</p>
-<h2>4. 広告（Google AdMob）</h2>
-<p>本アプリは無料で運営するためにGoogle AdMobの広告を表示する場合があります。広告の表示と効果測定のため、Googleは次のような情報を収集・処理することがあります。</p>
-<ul><li>広告ID（Androidの広告ID、iOSのIDFA）</li><li>IPアドレスとそれに基づくおおよその位置</li><li>端末の種類、OS、言語などの端末情報</li><li>広告の表示とクリックの記録</li></ul>
-<p>端末の設定から広告IDのリセット・削除や、パーソナライズ広告の無効化ができます。</p>
-<ul><li>Android：設定 &gt; プライバシー &gt; 広告</li><li>iOS：設定 &gt; プライバシーとセキュリティ &gt; トラッキング</li></ul>
-<p>Googleによる広告データの取り扱いについては、次のページをご覧ください。<br><a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></p>
-<h2>5. 外部サービス</h2>
-<p>本アプリは次の外部サービスを利用します。接続の際、端末のIPアドレスなどの基本的な通信情報が各サービスに渡る場合があり、各サービスのプライバシーポリシーが適用されます。</p>
-<ul><li>Google AdMob、Google Playサービス（Androidのみ）、Google ML Kit、Google Apps Script（機能要望の送信）：<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li></ul>
-<h2>6. 情報の保管と削除</h2>
-<p>機能要望で受け取った情報は、お問い合わせへの対応とアプリ改善に必要な期間だけ開発者のメールに保管し、不要になったら削除します。送信したご意見の削除をご希望の場合は、下記のメールアドレスまでご連絡ください。合理的な期間内に対応します。</p>
+
+<h2>4. 保存期間と削除</h2>
+<table>
+<tr><th>情報</th><th>保存期間</th></tr>
+<tr><td>アカウント情報、ベプセを育てる、プロフィール名、等級</td><td>アカウントを削除するまで。削除すると直ちに削除します。</td></tr>
+<tr><td>チャットのメッセージ</td><td>アカウントを削除するまで（一緒に削除）。ルール違反の投稿は運営者が先に削除する場合があります。</td></tr>
+<tr><td>通報の記録</td><td>運営者が通報を処理するまで。処理すると削除します。投稿者や通報者がアカウントを削除しても、未処理の通報は処理するまで残ります。</td></tr>
+<tr><td>チャット制限の記録</td><td>運営者が制限を解除するまで</td></tr>
+<tr><td>機能要望</td><td>お問い合わせへの対応とアプリ改善に必要な期間、開発者のメールに保管した後に削除します。</td></tr>
+<tr><td>利用統計、広告の情報</td><td>Googleの保存期間の設定に従って自動的に削除されます。</td></tr>
+</table>
+<p>法令により保存が必要な場合は、その期間保存します。電子ファイル形式の情報は復元できない方法で削除します。</p>
+
+<h2 id="ja-delete">5. アカウントとデータの削除</h2>
+<p><b>アプリで削除：</b>本アプリの［ベプセを育てる ＞ 上部のプロフィール ＞ アカウント削除］をタップし、確認のため同じアカウントでもう一度ログインすると、アカウントと第1項(1)〜(5)の情報（送信したチャットを含む）が直ちに削除されます。Appleでサインインしたアカウントは、Appleとの連携も解除します。削除したアカウントは元に戻せません。</p>
+<p><b>アプリを使えない場合：</b>ログインしたアカウントのメールアドレスから <a href="mailto:baebsaeisbaebbaeb@gmail.com">baebsaeisbaebbaeb@gmail.com</a> に「アカウント削除の依頼」をお送りください。ご本人確認の後、30日以内に削除してお知らせします。</p>
+<p>ログインせずに利用した情報（利用統計、広告の情報）はアカウントと結び付いていないため、端末の設定で広告IDをリセット・削除して切り離すことができます。</p>
+
+<h2>6. 個人情報を取り扱う外部サービス（委託と外国への移転）</h2>
+<p>本アプリは次のサービスに情報の取り扱いを委託しています。これらのサービスは国外（主に米国）にサーバーがあるため、アプリの利用時に情報がインターネットを通じて随時国外へ送信される場合があります。チャットやベプセを育てるなどのアカウントデータ（Cloud Firestore）は韓国・ソウルリージョン（asia-northeast3）に保存します。</p>
+<table>
+<tr><th>提供先（国）</th><th>サービスと委託内容</th><th>送信する情報</th></tr>
+<tr><td>Google LLC（米国）<br><a href="https://policies.google.com/privacy">プライバシーポリシー</a></td><td>Firebase Authentication（ログイン）、Cloud Firestore（アカウントデータの保存）、Firebase Analytics（利用統計）、Google AdMob（広告）、Googleログイン、Google Apps ScriptとGmail（機能要望の送信）、Google ML KitとGoogle Playサービス（Android）</td><td>第1項の情報のうち各サービスに必要なもの</td></tr>
+<tr><td>Apple Inc.（米国）<br><a href="https://www.apple.com/legal/privacy/">プライバシーポリシー</a></td><td>Appleでサインイン（iOS）、App Storeの新バージョン確認（iOS）</td><td>Appleアカウントの識別子とメール（ログイン時）、アプリのバンドルIDと国（新バージョン確認）</td></tr>
+</table>
+<p>保存期間は第4項のとおりです。アカウントデータの国外移転を望まない場合は、ログインせずにゲストとして利用できます。利用統計と広告は本アプリの運営に必要なため無効にできませんが、広告IDは端末の設定でリセット・削除できます。</p>
+
 <h2>7. 情報の提供</h2>
-<p>開発者は利用者の情報を販売せず、上記の場合を除き第三者に提供しません。ただし、法令に基づき求められた場合は例外とします。</p>
-<h2>8. 利用者の権利</h2>
-<p>利用者は、開発者が保有するご自身の情報について、開示・訂正・削除・処理の制限を求めることができます。欧州経済領域（EEA）と英国の利用者はGDPRに基づく権利を、米国カリフォルニア州など一部の州の利用者は各州法に基づく権利を有します。ご請求は下記のメールアドレスまでお送りください。</p>
-<h2>9. 子ども</h2>
-<p>本アプリは13歳未満の子どもを対象としておらず、13歳未満の子どもの個人情報を意図的に収集することはありません。13歳未満の子どもが個人情報を送信したことがわかった場合は、ただちに削除します。保護者の方がお気づきの際は、下記のメールアドレスまでお知らせください。</p>
-<h2>10. セキュリティ</h2>
-<p>開発者は受け取った情報を守るために合理的な保護措置を講じます。ただし、インターネットを通じた送信が完全に安全であることは保証できません。</p>
-<h2>11. ポリシーの変更</h2>
-<p>ログインやサブスクリプション決済などの機能が追加されるなど、このポリシーが変わる場合は、このページに新しい内容と施行日を掲載します。重要な変更はアプリのパッチノートでもお知らせします。</p>
-<h2>12. お問い合わせ</h2>
-<p>個人情報に関するお問い合わせ：<a href="mailto:baebsaeisbaebbaeb@gmail.com">baebsaeisbaebbaeb@gmail.com</a><br>開発者：Kim Sambong<br>ウェブサイト：<a href="https://bongbong302.github.io/baebkku/">https://bongbong302.github.io/baebkku/</a></p>
+<p>開発者は利用者の情報を販売せず、このポリシーに記載した場合を除き第三者に提供しません。ただし、法令に基づき求められた場合は例外とします。プロフィール名とチャットは機能の性質上、他の利用者に表示されます（第1項(3)・(4)）。</p>
+
+<h2>8. 自動的に収集する仕組みと拒否の方法</h2>
+<p>本アプリはWebのCookieを使用しませんが、利用統計と広告のためにアプリインスタンスIDと広告IDを使用します。端末の設定から広告IDのリセット・削除や、パーソナライズ広告の無効化ができます。</p>
+<ul><li>Android：設定 ＞ プライバシー ＞ 広告</li><li>iOS：設定 ＞ プライバシーとセキュリティ ＞ トラッキング</li></ul>
+
+<h2>9. 利用者の権利</h2>
+<p>利用者は、開発者が保有するご自身の情報について、開示・訂正・削除・利用停止を求めることができます。プロフィール名はアプリで変更でき、アカウントとデータは第5項に従ってご自身で削除できます。その他のご請求は下記のメールアドレスまでお送りいただければ、遅滞なく対応します。欧州経済領域（EEA）と英国の利用者はGDPRに基づく権利を、米国カリフォルニア州など一部の州の利用者は各州法に基づく権利を有します。</p>
+
+<h2>10. 子ども</h2>
+<p>本アプリは13歳未満（韓国では14歳未満、その他の国ではその国の法律が定める年齢未満）の子どもを対象としていません。該当する年齢の子どもはログイン（アカウント作成）をせず、ゲストとしてのみ利用してください。開発者はこれらの子どもの個人情報を故意に収集せず、該当する子どものアカウントであることが分かった場合は、そのアカウントと情報を削除します。保護者の方がこのような事実をお知りになった場合は、下記のメールアドレスまでお知らせください。</p>
+
+<h2 id="ja-chat">11. チャット利用ルール</h2>
+<p>はじめてチャットを送る前に、次のルールに同意する必要があります。悪口・差別・性的な言葉、仲間はずれやいじめ、連絡先・リンク・ほかのアプリへ誘う言葉は送れません。不適切な投稿や利用者は一切認めず、運営者が投稿を削除し、送った人のチャットを制限または禁止します。不快な投稿は吹き出しの ⋯ メニューから通報またはブロックでき、通報は運営者が24時間以内に確認します。</p>
+
+<h2>12. 安全管理措置</h2>
+<p>開発者は情報を守るため、すべての通信の暗号化（HTTPS）、サーバーのセキュリティルールによる本人のデータのみの読み書きの制限、運営者権限の必要最小限の付与、必要な情報のみの収集を行っています。ただし、インターネットを通じた送信が完全に安全であることを保証することはできません。</p>
+
+<h2>13. お問い合わせ</h2>
+<p>個人情報の責任者：Kim Sambong<br>メール：<a href="mailto:baebsaeisbaebbaeb@gmail.com">baebsaeisbaebbaeb@gmail.com</a><br>アプリから：［設定 ＞ 機能要望・不具合の報告］<br>ウェブサイト：<a href="https://bongbong302.github.io/baebkku/">https://bongbong302.github.io/baebkku/</a></p>
+
+<h2>14. ポリシーの変更</h2>
+<p>このポリシーを変更する場合は、施行の7日前（利用者に不利な変更や重要な変更は30日前）から、このページとアプリのパッチノートでお知らせします。以前のポリシーはこのページ上部のリンクからご覧いただけます。</p>
 </section>
 </main>
 </body>
